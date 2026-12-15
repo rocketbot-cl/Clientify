@@ -57,8 +57,8 @@ try:
 
         username = GetParams("username")
         password = GetParams("password")
-        
-        clientify_I = ClientifyObject(username, password)
+        timeout = GetParams("timeout")
+        clientify_I = ClientifyObject(username, password, timeout)
 
         resultConnection = False
 
