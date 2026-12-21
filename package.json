@@ -7,7 +7,7 @@
         "pr": "Modulo para interagir com Clientify."
     },
     "disclaimer":"THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.",
-    "version":"2.0.5",
+    "version":"2.0.6",
     "license": "MIT",
     "homepage":"http://rocketbot.com/",
     "linux": false,
@@ -86,6 +86,27 @@
                           },
                         "id": "password",
                         "css": "col-md-6"
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "60",
+                            "en": "60",
+                            "pr": "60"
+                        },
+                        "title": {
+                            "es": "Timeout opcional (segundos)",
+                            "en": "Optional timeout (seconds)",
+                            "pr": "Timeout opcional (segundos)"
+                        },
+                        "description": {
+                            "es": "Tiempo máximo de espera de la respuesta de Clientify, en segundos. Por defecto: 60 segundos.",
+                            "en": "Maximum wait time for a response from Clientify, in seconds. Default: 60 seconds.",
+                            "pr": "Tempo máximo de espera pela resposta da Clientify, em segundos. Padrão: 60 segundos."
+                        },
+                        "id": "timeout",
+                        "css": "col-md-6",
+                        "required": false
                     },
                     {
                         "type": "input",

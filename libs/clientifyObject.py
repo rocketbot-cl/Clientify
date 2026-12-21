@@ -6,6 +6,31 @@ __version__ = "2.0.0"
 import requests
 import json
 
+
+
+
+DEFAULT_CONNECT_TIMEOUT = 30  # segundos para establecer la conexión
+DEFAULT_READ_TIMEOUT = 60     # segundos para esperar la respuesta
+
+
+def to_seconds(value, default):
+    try:
+        value = float(value)
+        return value if value > 0 else default
+    except (TypeError, ValueError):
+        return default
+
+
+def request(method, url, timeout, **kwargs):
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect to Clientify within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Clientify did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as e:
+        raise Exception(f"Connection error with Clientify: {e}")
+
 class ClientifyObject:
     """Clientify client.
 
@@ -20,11 +45,12 @@ class ClientifyObject:
         getDealsWithQuery(query, owner_name="", actual_closed_date={}, pipeline_desc="")
     """
 
-    def __init__(self, username:str, password:str):
+    def __init__(self, username:str, password:str, timeout=None):
         """Initialize Clientify client."""
         self.username = username
         self.password = password
-        r = requests.post("https://api.clientify.net/v1/api-auth/obtain_token/", data={"username": self.username, "password": self.password})
+        self.timeout= (DEFAULT_CONNECT_TIMEOUT, to_seconds(timeout, DEFAULT_READ_TIMEOUT))
+        r = request("POST", "https://api.clientify.net/v1/api-auth/obtain_token/", timeout=self.timeout, data={"username": self.username, "password": self.password})
         r = eval(r.content.decode())
         try:
             self.token = r["token"]
@@ -35,7 +61,7 @@ class ClientifyObject:
         """Get all deals."""
         headers = {"Authorization" : f"Token {self.token}", "Content-Type" : "application/json"}
         payload = ""
-        r = requests.get("https://api.clientify.net/v1/deals", headers=headers, data=payload)
+        r = request("get", "https://api.clientify.net/v1/deals", timeout=self.timeout, headers=headers, data=payload)
         r = json.loads(r.content.decode())
         return r
 
@@ -43,7 +69,7 @@ class ClientifyObject:
         """Get deal."""
         headers = {"Authorization" : f"Token {self.token}", "Content-Type" : "application/json"}
         payload = ""
-        response = requests.get(f"https://api.clientify.net/v1/deals/{deal_id}", headers=headers, data=payload)
+        response = request("get", f"https://api.clientify.net/v1/deals/{deal_id}", headers=headers, data=payload, timeout=self.timeout)
         #print(response.text)
         result = response.json()
            
@@ -67,7 +93,7 @@ class ClientifyObject:
         """Get deal products."""
         headers = {"Authorization" : f"Token {self.token}", "Content-Type" : "application/json"}
         payload = ""
-        r = requests.get(f"https://api.clientify.net/v1/products/", headers=headers, data=payload)
+        r = request("get", f"https://api.clientify.net/v1/products/", timeout=self.timeout, headers=headers, data=payload)
         r = r.json()
         return r["results"]
         
@@ -78,13 +104,13 @@ class ClientifyObject:
         headers = {"Authorization" : f"Token {self.token}", "Content-Type" : "application/json"}
         payload = ""
         
-        r = requests.get(f"https://api.clientify.net/v1/deals/?{query}", headers=headers, data=payload)
+        r = request("get", f"https://api.clientify.net/v1/deals/?{query}", timeout=self.timeout, headers=headers, data=payload)
         r = r.json()
         
         contador = 2
         
         while r["next"] != None:
-            r2 = requests.get(r["next"], headers=headers, data=payload)
+            r2 = request("get", r["next"], timeout=self.timeout, headers=headers, data=payload)
             r2 = r2.json()
             
             for each in r2["results"]:
@@ -144,7 +170,7 @@ class ClientifyObject:
         """Create deal."""
         headers = {"Authorization" : f"Token {self.token}", "Content-Type" : "application/json"}
         payload = json.dumps(data)
-        r = requests.post("https://api.clientify.net/v1/deals/", headers=headers, data=payload)
+        r = request("post","https://api.clientify.net/v1/deals/",headers=headers, timeout= self.timeout, data=payload)
         r = r.json()
         return r
         
@@ -152,7 +178,7 @@ class ClientifyObject:
         """Get custom fields."""
         headers = {"Authorization" : f"Token {self.token}", "Content-Type" : "application/json"}
         payload = ""
-        r = requests.get(f"https://api.clientify.net/v1/custom-fields", headers=headers, data=payload)
+        r = request("get",f"https://api.clientify.net/v1/custom-fields", headers=headers, timeout= self.timeout, data=payload)
         r = r.json()
         return r
     
@@ -163,7 +189,8 @@ class ClientifyObject:
             "content_type": "deal"
         }
         payload = json.dumps(data)
-        r = requests.get("https://api.clientify.net/v1/deals/pipelines/stages", headers=headers, data=payload)
+        
+        r = request("get","https://api.clientify.net/v1/deals/pipelines/stages", headers=headers, timeout=self.timeout, data=payload)
         r = r.json()
         return r
 
@@ -172,7 +199,7 @@ class ClientifyObject:
         headers = {"Authorization" : f"Token {self.token}", "Content-Type" : "application/json"}
         payload = ""
         url = f"https://api.clientify.net/v1/companies/?{filter_type}={filter_value}"
-        r = requests.get(url, headers=headers, data=payload)
+        r = request("get", url, headers=headers, timeout=self.timeout, data= payload)
         r = r.json()
         return r["results"]
     
@@ -180,7 +207,7 @@ class ClientifyObject:
         """Get contacts."""
         headers = {"Authorization" : f"Token {self.token}", "Content-Type" : "application/json"}
         payload = ""
-        r = requests.get(f"https://api.clientify.net/v1/contacts/?{filter_type}={filter_value}", headers=headers, data=payload)
+        r = request("get", f"https://api.clientify.net/v1/contacts/?{filter_type}={filter_value}", headers=headers, timeout=self.timeout, data=payload)
         r = r.json()
         return r["results"]
     

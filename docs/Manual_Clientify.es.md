@@ -1,3 +1,7 @@
+
+
+
+
 # Clientify
   
 Módulo para interactuar con Clientify.  
@@ -21,6 +25,7 @@ Conectar a Clientify
 | --- | --- | --- |
 |Nombre de usuario|Nombre de usuario de la cuenta Clientify|usuario|
 |Password|Password de usuario de la cuenta Clientify|********|
+|Timeout opcional (segundos)|Tiempo máximo de espera de la respuesta de Clientify, en segundos. Por defecto 60 segundos.|60|
 |Asignar resultado a variable|Variable a la cual asignar el resultado. Traera un JSON.|Variable|
 
 ### Obtener oportunidad con filtros
@@ -50,6 +55,7 @@ Obtiene todas las propiedades de una oportunidad por ID
 | --- | --- | --- |
 |Identificador de la oportunidad|Identificador de la oportunidad. Puedes obtenerla al listar las oportunidades o en la url en Clientify|2704232|
 |Asignar resultado a variable|Variable a la cual asignar el resultado. Traera un JSON.|Variable|
+|Solo informacion del Deals|Si esta casilla esta marcada, solo traera la informacion del deal|True|
 
 ### Obtener productos
   

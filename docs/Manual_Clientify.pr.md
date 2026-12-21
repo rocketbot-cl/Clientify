@@ -25,6 +25,7 @@ Conectar a Clientify
 | --- | --- | --- |
 |Nome de usuário|Nome de usuário da conta Clientify|usuario|
 |Senha|Senha da conta Clientify|********|
+|Timeout opcional (segundos)|Tempo máximo de espera pela resposta da Clientify, em segundos. Padrão 60 segundos.|60|
 |Atribuir resultado à variável|Variável para atribuir o resultado. Ele trará um JSON.|Variável|
 
 ### Obter oportunidade com filtros
