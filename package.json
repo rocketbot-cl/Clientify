@@ -90,19 +90,19 @@
                     {
                         "type": "input",
                         "placeholder": {
-                            "es": "30",
-                            "en": "30",
-                            "pr": "30"
+                            "es": "60",
+                            "en": "60",
+                            "pr": "60"
                         },
                         "title": {
-                            "es": "Tiempo para conectar (seg):",
-                            "en": "Connection timeout (sec):",
-                            "pr": "Tempo para conectar (seg):"
+                            "es": "Timeout opcional (segundos)",
+                            "en": "Optional timeout (seconds)",
+                            "pr": "Timeout opcional (segundos)"
                         },
                         "description": {
-                            "es": "Segundos máximos para establecer la conexión con Clientify. Por defecto 30.",
-                            "en": "Maximum seconds to establish the connection with Clientify. Default 30.",
-                            "pr": "Segundos máximos para estabelecer a conexão com o Clientify. Padrão 30."
+                            "es": "Tiempo máximo de espera de la respuesta de Clientify, en segundos. Por defecto: 60 segundos.",
+                            "en": "Maximum wait time for a response from Clientify, in seconds. Default: 60 seconds.",
+                            "pr": "Tempo máximo de espera pela resposta da Clientify, em segundos. Padrão: 60 segundos."
                         },
                         "id": "timeout",
                         "css": "col-md-6",

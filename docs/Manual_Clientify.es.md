@@ -25,7 +25,7 @@ Conectar a Clientify
 | --- | --- | --- |
 |Nombre de usuario|Nombre de usuario de la cuenta Clientify|usuario|
 |Password|Password de usuario de la cuenta Clientify|********|
-|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con Clientify. Por defecto 30.|30|
+|Timeout opcional (segundos)|Tiempo máximo de espera de la respuesta de Clientify, en segundos. Por defecto 60 segundos.|60|
 |Asignar resultado a variable|Variable a la cual asignar el resultado. Traera un JSON.|Variable|
 
 ### Obtener oportunidad con filtros

@@ -25,7 +25,7 @@ Connects to Clientify
 | --- | --- | --- |
 |Username|Clientify's username|username|
 |Password|Clientify's password|********|
-|Connection timeout (sec)|Maximum seconds to establish the connection with Clientify. Default 30.|30|
+|Optional timeout (seconds)|Maximum wait time for a response from Clientify, in seconds. Default 60 seconds.|60|
 |Assign result to variable|Variable to assign the result. It will bring a JSON.|Variable|
 
 ### Get deals with filters
